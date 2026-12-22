@@ -14,7 +14,7 @@
       --bg-1: #071b16;
       --bg-2: #0d2f26;
       --surface: rgba(16, 52, 42, 0.72);
-      --surface-strong: rgba(20, 64, 52, 0.9);
+      --surface-strong: rgba(20, 64, 52, 0.92);
       --border: rgba(212, 175, 55, 0.28);
       --text: #f5f7f6;
       --muted: #b8ccc4;
@@ -29,7 +29,7 @@
       --bg-1: #eef6f2;
       --bg-2: #d8ece3;
       --surface: rgba(255, 255, 255, 0.78);
-      --surface-strong: rgba(255, 255, 255, 0.95);
+      --surface-strong: rgba(255, 255, 255, 0.96);
       --border: rgba(15, 92, 69, 0.2);
       --text: #0f2c23;
       --muted: #47685d;
@@ -56,6 +56,7 @@
         linear-gradient(160deg, var(--bg-1), var(--bg-2));
       display: flex;
       justify-content: center;
+      align-items: center;
       padding: 24px 16px 48px;
       transition: background 0.35s ease, color 0.35s ease;
     }
@@ -164,7 +165,7 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 28px 20px 24px;
+      padding: 26px 20px 24px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -172,18 +173,43 @@
       gap: 20px;
     }
 
-    .current-dhikr {
-      font-family: "Amiri", serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      line-height: 1.6;
-      text-align: center;
+    .select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .dhikr-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--surface-strong);
       color: var(--text);
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 18px 13px 46px;
+      font-family: "Amiri", serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.5;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dhikr-select:focus,
+    .dhikr-select:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(226, 193, 107, 0.14);
+    }
+
+    .select-arrow {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--gold);
+      font-size: 1rem;
     }
 
     .ring-wrap {
@@ -315,68 +341,6 @@
       color: var(--danger);
     }
 
-    .list-card {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .list-card h2 {
-      margin: 0 0 12px;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .dhikr-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .dhikr-item {
-      width: 100%;
-      text-align: right;
-      border: 1px solid var(--border);
-      background: var(--surface-strong);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-family: "Amiri", serif;
-      font-size: 1.15rem;
-      line-height: 1.5;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      transition: border-color 0.2s ease, transform 0.12s ease, background 0.2s ease;
-    }
-
-    .dhikr-item:active {
-      transform: scale(0.99);
-    }
-
-    .dhikr-item.active {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(226, 193, 107, 0.2);
-    }
-
-    .dhikr-count-badge {
-      font-family: "Tajawal", sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(226, 193, 107, 0.16);
-      color: var(--gold);
-      flex-shrink: 0;
-    }
-
     /* نافذة التأكيد المخصصة */
     .modal-backdrop {
       position: fixed;
@@ -454,7 +418,10 @@
     </section>
 
     <main class="tasbeeh-card">
-      <div class="current-dhikr" id="currentDhikrText"></div>
+      <div class="select-wrap">
+        <select class="dhikr-select" id="dhikrSelect" aria-label="اختر الذكر"></select>
+        <span class="select-arrow" aria-hidden="true">▾</span>
+      </div>
 
       <div class="ring-wrap">
         <svg class="progress-ring" viewBox="0 0 220 220">
@@ -479,11 +446,6 @@
         <button class="action-btn danger" id="resetBtn" type="button">↺ تصفير العداد</button>
       </div>
     </main>
-
-    <section class="list-card">
-      <h2>اختر الذكر</h2>
-      <div class="dhikr-list" id="dhikrList"></div>
-    </section>
   </div>
 
   <!-- نافذة تأكيد التصفير -->
@@ -499,7 +461,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "electronic_tasbeeh_v2";
+    const STORAGE_KEY = "electronic_tasbeeh_v3";
     const RING_CIRCUMFERENCE = 2 * Math.PI * 100;
 
     const DHIKRS = [
@@ -568,6 +530,19 @@
       navigator.vibrate(isRoundComplete ? [40, 40, 70] : 18);
     }
 
+    const selectEl = document.getElementById("dhikrSelect");
+
+    function populateSelect() {
+      selectEl.innerHTML = "";
+      DHIKRS.forEach((text, index) => {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = `${text} (${state.counts[index] || 0})`;
+        selectEl.appendChild(option);
+      });
+      selectEl.value = String(state.activeIndex);
+    }
+
     function render() {
       document.body.classList.toggle("light", state.light);
       document.getElementById("themeBtn").textContent = state.light ? "🌙" : "☀️";
@@ -575,8 +550,9 @@
       document.getElementById("soundBtn").textContent = state.sound ? "🔊" : "🔇";
       document.getElementById("vibBtn").classList.toggle("active", state.vibration);
 
+      populateSelect();
+
       const currentCount = state.counts[state.activeIndex] || 0;
-      document.getElementById("currentDhikrText").textContent = DHIKRS[state.activeIndex];
       document.getElementById("countDisplay").textContent = currentCount;
       document.getElementById("totalDisplay").textContent = state.total;
       document.getElementById("targetDisplay").textContent = state.target === 0 ? "∞" : state.target;
@@ -584,7 +560,6 @@
       const rounds = state.target > 0 ? Math.floor(currentCount / state.target) : 0;
       document.getElementById("roundsDisplay").textContent = rounds;
 
-      // تحديث حلقة التقدم
       const ringFill = document.getElementById("ringFill");
       let progress = 0;
       if (state.target > 0) {
@@ -595,29 +570,17 @@
       }
       ringFill.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - progress);
 
-      // أزرار الأهداف
       document.querySelectorAll(".target-btn").forEach((btn) => {
         btn.classList.toggle("active", Number(btn.dataset.target) === state.target);
       });
-
-      // قائمة الأذكار
-      const listEl = document.getElementById("dhikrList");
-      listEl.innerHTML = "";
-      DHIKRS.forEach((text, index) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "dhikr-item" + (index === state.activeIndex ? " active" : "");
-        btn.innerHTML = `<span>${text}</span><span class="dhikr-count-badge">${state.counts[index] || 0}</span>`;
-        btn.addEventListener("click", () => {
-          state.activeIndex = index;
-          saveState();
-          render();
-        });
-        listEl.appendChild(btn);
-      });
     }
 
-    // الأحداث
+    selectEl.addEventListener("change", (e) => {
+      state.activeIndex = Number(e.target.value);
+      saveState();
+      render();
+    });
+
     document.getElementById("tapBtn").addEventListener("click", () => {
       state.counts[state.activeIndex] = (state.counts[state.activeIndex] || 0) + 1;
       state.total += 1;
