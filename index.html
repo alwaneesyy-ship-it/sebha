@@ -1,83 +1,68 @@
-[٤:٣٥ ص, ٢٢‏/١٢‏/٢٠٢٦] أستغفر الله: <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <link rel="icon" href="data:," />
-  <title>مسبحة الاستغفار الإلكترونية</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Tajawal', 'sans-serif'],
- …
-[٤:٣٧ ص, ٢٢‏/١٢‏/٢٠٢٦] أستغفر الله: <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <link rel="icon" href="data:," />
-  <title>مسبحة الاستغفار الإلكترونية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المسبحة الإلكترونية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F8F6F0;
-      --card: #FFFFFF;
-      --text: #0B3B2E;
-      --muted: #4B6B61;
-      --emerald-deep: #0B3B2E;
-      --emerald-soft: #145A47;
-      --gold: #C9A227;
-      --gold-light: #E5C76B;
-      --border: rgba(11, 59, 46, 0.14);
-      --ring-bg: rgba(11, 59, 46, 0.12);
-      --shadow: 0 12px 30px rgba(11, 59, 46, 0.12);
+      --bg-1: #071b16;
+      --bg-2: #0d2f26;
+      --surface: rgba(16, 52, 42, 0.72);
+      --surface-strong: rgba(20, 64, 52, 0.9);
+      --border: rgba(212, 175, 55, 0.28);
+      --text: #f5f7f6;
+      --muted: #b8ccc4;
+      --gold: #e2c16b;
+      --gold-strong: #c89d3c;
+      --emerald: #2cb68a;
+      --danger: #e06c75;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
 
-    html.dark {
-      --bg: #091512;
-      --card: #112620;
-      --text: #F8F6F0;
-      --muted: #9FB5AE;
-      --border: rgba(201, 162, 39, 0.24);
-      --ring-bg: rgba(255, 255, 255, 0.12);
-      --shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    body.light {
+      --bg-1: #eef6f2;
+      --bg-2: #d8ece3;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.95);
+      --border: rgba(15, 92, 69, 0.2);
+      --text: #0f2c23;
+      --muted: #47685d;
+      --gold: #a97d1d;
+      --gold-strong: #87600d;
+      --emerald: #0d8a63;
+      --danger: #c63d4a;
+      --shadow: 0 20px 45px rgba(15, 44, 35, 0.12);
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--bg);
+      font-family: "Tajawal", sans-serif;
       color: var(--text);
-      font-family: 'Tajawal', Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(44, 182, 138, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(226, 193, 107, 0.18), transparent 45%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
       display: flex;
-      flex-direction: column;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      justify-content: center;
+      padding: 24px 16px 48px;
+      transition: background 0.35s ease, color 0.35s ease;
     }
 
-    .container {
+    .app {
       width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-      padding: 20px;
-      flex: 1;
+      max-width: 540px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 18px;
     }
 
@@ -86,113 +71,122 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
 
-    .title {
+    .brand h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: 1.25rem;
       font-weight: 800;
-      color: var(--emerald-deep);
+      color: var(--gold);
     }
 
-    html.dark .title {
-      color: var(--gold-light);
-    }
-
-    .subtitle {
+    .brand p {
       margin: 2px 0 0;
-      font-size: 12px;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
-    .top-actions {
+    .toolbar {
       display: flex;
       gap: 8px;
     }
 
     .icon-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--surface-strong);
       color: var(--text);
-      font-size: 18px;
+      font-size: 1rem;
       cursor: pointer;
       display: grid;
       place-items: center;
-      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
-    .card {
-      background: var(--card);
+    .icon-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(226, 193, 107, 0.2);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 12px;
       text-align: center;
     }
 
-    .dhikr-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
+    .stat-card .label {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--emerald-soft);
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 4px 10px;
-      border-radius: 10px;
-    }
-
-    html.dark .nav-btn {
-      color: var(--gold-light);
-    }
-
-    .dhikr-label {
-      font-size: 12px;
-      font-weight: 700;
+    .stat-card .value {
+      margin-top: 4px;
+      font-size: 1.2rem;
+      font-weight: 800;
       color: var(--gold);
     }
 
-    .dhikr-font {
-      font-family: 'Amiri', 'Traditional Arabic', serif;
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.8;
-      min-height: 92px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ring-area {
+    .tasbeeh-card {
       position: relative;
-      width: 270px;
-      height: 270px;
-      margin: 6px auto;
-      display: grid;
-      place-items: center;
-    }
+      overflow: hidden;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: colu
+      input.value = "";
+      saveState();
+      render();
+    });
 
-    .ripple-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: grid;
-      place-items: center;
-    }
+    document.getElementById("soundBtn").addEventListener("click", () => {
+      state.sound = !state.sound;
+      saveState();
+      render();
+    });
 
-    .ripple {
-      position: absolute;
-      width: 196px;
-      height: 196px;
-      border-radius: 50%;
-      border: 2px solid rgba(201, 162, 39, 0.65);
-      animation: rippleEffect 0.55s ease-out fo
+    document.getElementById("vibBtn").addEventListener("click", () => {
+      state.vibration = !state.vibration;
+      saveState();
+      render();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.light = !state.light;
+      saveState();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
