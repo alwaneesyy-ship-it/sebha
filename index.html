@@ -2,7 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="المسبحة الإلكترونية بتصميم عصري ومريح لذكر الله والاستغفار" />
+  <link rel="icon" href="data:," />
   <title>المسبحة الإلكترونية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -75,6 +77,7 @@
       border-radius: 20px;
       background: var(--surface);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
     }
@@ -104,11 +107,11 @@
       border: 1px solid var(--border);
       background: var(--surface-strong);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 1.1rem;
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease, opacity 0.2s ease;
     }
 
     .icon-btn:hover {
@@ -116,7 +119,7 @@
     }
 
     .icon-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.92);
     }
 
     .icon-btn.active {
@@ -134,9 +137,10 @@
     .stat-card {
       background: var(--surface);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px;
+      padding: 12px 8px;
       text-align: center;
     }
 
@@ -157,15 +161,503 @@
       overflow: hidden;
       background: var(--surface);
       backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 28px 22px 24px;
+      padding: 28px 20px 24px;
       box-shadow: var(--shadow);
       display: flex;
-      flex-direction: colu
-      input.value = "";
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .current-dhikr {
+      font-family: "Amiri", serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.6;
+      text-align: center;
+      color: var(--text);
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: grid;
+      place-items: center;
+    }
+
+    .progress-ring {
+      width: 240px;
+      height: 240px;
+      transform: rotate(-90deg);
+    }
+
+    .progress-ring circle {
+      fill: none;
+      stroke-width: 10;
+    }
+
+    .ring-bg {
+      stroke: rgba(255, 255, 255, 0.08);
+    }
+
+    body.light .ring-bg {
+      stroke: rgba(15, 44, 35, 0.1);
+    }
+
+    .ring-fill {
+      stroke: var(--gold);
+      stroke-linecap: round;
+      stroke-dasharray: 628.32;
+      stroke-dashoffset: 628.32;
+      transition: stroke-dashoffset 0.25s ease;
+    }
+
+    .tap-btn {
+      position: absolute;
+      width: 192px;
+      height: 192px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at 30% 30%, var(--emerald), #0f4c3a);
+      color: #ffffff;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3), inset 0 2px 12px rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      user-select: none;
+      transition: transform 0.08s ease, box-shadow 0.15s ease;
+    }
+
+    .tap-btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3), inset 0 2px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .count-num {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    .tap-hint {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .targets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .target-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .target-btn.active {
+      background: var(--gold);
+      color: #102a22;
+      border-color: var(--gold);
+    }
+
+    .actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.2s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn.danger {
+      color: var(--danger);
+    }
+
+    .list-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .list-card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .dhikr-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dhikr-item {
+      width: 100%;
+      text-align: right;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: "Amiri", serif;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.12s ease, background 0.2s ease;
+    }
+
+    .dhikr-item:active {
+      transform: scale(0.99);
+    }
+
+    .dhikr-item.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(226, 193, 107, 0.2);
+    }
+
+    .dhikr-count-badge {
+      font-family: "Tajawal", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(226, 193, 107, 0.16);
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* نافذة التأكيد المخصصة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 340px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 20px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h3 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    .modal p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>المسبحة الإلكترونية</h1>
+        <p>أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
+      </div>
+      <div class="toolbar">
+        <button class="icon-btn" id="soundBtn" title="تفعيل/إيقاف الصوت" aria-label="الصوت">🔊</button>
+        <button class="icon-btn" id="vibBtn" title="تفعيل/إيقاف الاهتزاز" aria-label="الاهتزاز">📳</button>
+        <button class="icon-btn" id="themeBtn" title="تبديل المظهر" aria-label="المظهر">☀️</button>
+      </div>
+    </header>
+
+    <section class="stats-strip">
+      <div class="stat-card">
+        <div class="label">الهدف الحالي</div>
+        <div class="value" id="targetDisplay">33</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">عدد الدورات</div>
+        <div class="value" id="roundsDisplay">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">إجمالي التسبيحات</div>
+        <div class="value" id="totalDisplay">0</div>
+      </div>
+    </section>
+
+    <main class="tasbeeh-card">
+      <div class="current-dhikr" id="currentDhikrText"></div>
+
+      <div class="ring-wrap">
+        <svg class="progress-ring" viewBox="0 0 220 220">
+          <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
+          <circle class="ring-fill" id="ringFill" cx="110" cy="110" r="100"></circle>
+        </svg>
+        <button class="tap-btn" id="tapBtn" type="button">
+          <span class="count-num" id="countDisplay">0</span>
+          <span class="tap-hint">اضغط للتسبيح</span>
+        </button>
+      </div>
+
+      <div class="targets" id="targetsWrap">
+        <button class="target-btn" data-target="33" type="button">33</button>
+        <button class="target-btn" data-target="99" type="button">99</button>
+        <button class="target-btn" data-target="100" type="button">100</button>
+        <button class="target-btn" data-target="0" type="button">مفتوح</button>
+      </div>
+
+      <div class="actions">
+        <button class="action-btn" id="undoBtn" type="button">↩ تراجع</button>
+        <button class="action-btn danger" id="resetBtn" type="button">↺ تصفير العداد</button>
+      </div>
+    </main>
+
+    <section class="list-card">
+      <h2>اختر الذكر</h2>
+      <div class="dhikr-list" id="dhikrList"></div>
+    </section>
+  </div>
+
+  <!-- نافذة تأكيد التصفير -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal">
+      <h3>تصفير العداد</h3>
+      <p>هل تريد تصفير عداد الذكر الحالي؟</p>
+      <div class="modal-actions">
+        <button class="action-btn danger" id="confirmResetBtn" type="button">تصفير</button>
+        <button class="action-btn" id="cancelResetBtn" type="button">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "electronic_tasbeeh_v2";
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 100;
+
+    const DHIKRS = [
+      "سبحان الله والحمد لله ولاإله إلا الله والله اكبر",
+      "أستغفر الله واتوب اليه",
+      "لاحول ولاقوة الا بالله",
+      "اللهم صلي على محمد",
+      "لاإله إلا الله وحده لاشريك له له الملك وله الحمد وهو على كل شي قدير"
+    ];
+
+    const defaultState = {
+      activeIndex: 0,
+      counts: DHIKRS.map(() => 0),
+      total: 0,
+      target: 33,
+      sound: true,
+      vibration: true,
+      light: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          counts: Array.isArray(parsed.counts) && parsed.counts.length === DHIKRS.length
+            ? parsed.counts
+            : DHIKRS.map(() => 0)
+        };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    let state = loadState();
+    let audioCtx = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function playClickSound(isRoundComplete = false) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(isRoundComplete ? 660 : 520, audioCtx.currentTime);
+        gain.gain.setValueAtTime(isRoundComplete ? 0.14 : 0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (isRoundComplete ? 0.25 : 0.07));
+        osc.start();
+        osc.stop(audioCtx.currentTime + (isRoundComplete ? 0.25 : 0.07));
+      } catch {}
+    }
+
+    function triggerVibration(isRoundComplete = false) {
+      if (!state.vibration || !navigator.vibrate) return;
+      navigator.vibrate(isRoundComplete ? [40, 40, 70] : 18);
+    }
+
+    function render() {
+      document.body.classList.toggle("light", state.light);
+      document.getElementById("themeBtn").textContent = state.light ? "🌙" : "☀️";
+      document.getElementById("soundBtn").classList.toggle("active", state.sound);
+      document.getElementById("soundBtn").textContent = state.sound ? "🔊" : "🔇";
+      document.getElementById("vibBtn").classList.toggle("active", state.vibration);
+
+      const currentCount = state.counts[state.activeIndex] || 0;
+      document.getElementById("currentDhikrText").textContent = DHIKRS[state.activeIndex];
+      document.getElementById("countDisplay").textContent = currentCount;
+      document.getElementById("totalDisplay").textContent = state.total;
+      document.getElementById("targetDisplay").textContent = state.target === 0 ? "∞" : state.target;
+
+      const rounds = state.target > 0 ? Math.floor(currentCount / state.target) : 0;
+      document.getElementById("roundsDisplay").textContent = rounds;
+
+      // تحديث حلقة التقدم
+      const ringFill = document.getElementById("ringFill");
+      let progress = 0;
+      if (state.target > 0) {
+        const mod = currentCount % state.target;
+        progress = currentCount > 0 && mod === 0 ? 1 : mod / state.target;
+      } else {
+        progress = currentCount > 0 ? 1 : 0;
+      }
+      ringFill.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - progress);
+
+      // أزرار الأهداف
+      document.querySelectorAll(".target-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.target) === state.target);
+      });
+
+      // قائمة الأذكار
+      const listEl = document.getElementById("dhikrList");
+      listEl.innerHTML = "";
+      DHIKRS.forEach((text, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dhikr-item" + (index === state.activeIndex ? " active" : "");
+        btn.innerHTML = `<span>${text}</span><span class="dhikr-count-badge">${state.counts[index] || 0}</span>`;
+        btn.addEventListener("click", () => {
+          state.activeIndex = index;
+          saveState();
+          render();
+        });
+        listEl.appendChild(btn);
+      });
+    }
+
+    // الأحداث
+    document.getElementById("tapBtn").addEventListener("click", () => {
+      state.counts[state.activeIndex] = (state.counts[state.activeIndex] || 0) + 1;
+      state.total += 1;
+      const c = state.counts[state.activeIndex];
+      const completed = state.target > 0 && c % state.target === 0;
+      playClickSound(completed);
+      triggerVibration(completed);
       saveState();
       render();
+    });
+
+    document.getElementById("undoBtn").addEventListener("click", () => {
+      if ((state.counts[state.activeIndex] || 0) > 0) {
+        state.counts[state.activeIndex] -= 1;
+        state.total = Math.max(0, state.total - 1);
+        saveState();
+        render();
+      }
+    });
+
+    const resetModal = document.getElementById("resetModal");
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      resetModal.classList.add("open");
+    });
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      resetModal.classList.remove("open");
+    });
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      state.counts[state.activeIndex] = 0;
+      resetModal.classList.remove("open");
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll(".target-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.target = Number(btn.dataset.target);
+        saveState();
+        render();
+      });
     });
 
     document.getElementById("soundBtn").addEventListener("click", () => {
